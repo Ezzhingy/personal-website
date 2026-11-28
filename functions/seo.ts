@@ -18,7 +18,8 @@ export const personJsonLd = {
   ...person,
   description: SITE_DESCRIPTION,
   jobTitle: "Software Engineer",
-  alumniOf: {
+  // A current student; switch to alumniOf after graduating.
+  affiliation: {
     "@type": "CollegeOrUniversity",
     name: "University of Waterloo",
   },
