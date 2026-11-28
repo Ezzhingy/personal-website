@@ -5,8 +5,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function Blog() {
-  const [mounted, setMounted] = useState(false);
-
   const [civiliaViews, setCiviliaViews] = useState(0);
   const [uwblueprintViews, setUwblueprintViews] = useState(0);
   const [hackthenorthViews, setHackthenorthViews] = useState(0);
@@ -60,9 +58,6 @@ export default function Blog() {
     fetchPalantirViews();
     fetchDatabricksViews();
   }, []);
-
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
 
   return (
     <div
