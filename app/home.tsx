@@ -7,8 +7,8 @@ import { ClientAnchorScroll } from "@/components/ClientAnchorScroll";
 
 const About = dynamic(() => import("@/components/About"));
 const Blog = dynamic(() => import("@/components/Blog"));
-const Projects = dynamic(() => import("@/components/Projects"));
-const LatestCode = dynamic(() => import("@/components/LatestCode"));
+// const Projects = dynamic(() => import("@/components/Projects"));
+// const LatestCode = dynamic(() => import("@/components/LatestCode"));
 
 export default function Home() {
   return (
@@ -17,8 +17,8 @@ export default function Home() {
       <Intro />
       <About />
       <Blog />
-      <Projects />
-      <LatestCode />
+      {/* <Projects /> */}
+      {/* <LatestCode /> */}
     </>
   );
 }

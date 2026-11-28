@@ -11,14 +11,14 @@ export const navLinks = [
     id: "blogs",
     title: "Blogs",
   },
-  {
-    id: "projects",
-    title: "Projects",
-  },
-  {
-    id: "latest",
-    title: "Latest",
-  },
+  // {
+  //   id: "projects",
+  //   title: "Projects",
+  // },
+  // {
+  //   id: "latest",
+  //   title: "Latest",
+  // },
 ];
 
 export const expInfo = [
