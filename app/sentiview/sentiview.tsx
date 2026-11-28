@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { monoSans } from "@/functions/fonts";
+import { imageAlts } from "@/constants/imageAlts";
 
 export default function Sentiview({ data }: { data: string[] }) {
   const { systemTheme, theme } = useTheme();
@@ -52,7 +53,7 @@ export default function Sentiview({ data }: { data: string[] }) {
                     width={500}
                     height={500}
                     src={paragraph}
-                    alt={paragraph}
+                    alt={imageAlts[paragraph] ?? ""}
                     className="py-10"
                   />
                 );

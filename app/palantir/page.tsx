@@ -1,14 +1,20 @@
 import { fetchPalantirData } from "@/functions/fetchPageData";
 import Palantir from "@/app/palantir/palantir";
-import { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { getPost } from "@/constants/seo";
+import { postJsonLd, postMetadata } from "@/functions/seo";
 
-export const metadata: Metadata = {
-  title: "Palantir",
-  description: "Forward deployed in London.",
-};
+const post = getPost("palantir");
+
+export const metadata = postMetadata(post);
 
 export default function Page() {
   const exp = fetchPalantirData();
 
-  return <Palantir data={exp} />;
+  return (
+    <>
+      <JsonLd data={postJsonLd(post)} />
+      <Palantir data={exp} />
+    </>
+  );
 }

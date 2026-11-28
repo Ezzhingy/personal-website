@@ -4,6 +4,7 @@ import Image from "next/image";
 import Markdown from "react-markdown";
 import { useState, useEffect } from "react";
 import { monoSans } from "@/functions/fonts";
+import { imageAlts } from "@/constants/imageAlts";
 
 export default function HackTheNorth({ data }: { data: string[] }) {
   const [hackthenorthViews, setHackthenorthViews] = useState(0);
@@ -53,7 +54,7 @@ export default function HackTheNorth({ data }: { data: string[] }) {
                     width={600}
                     height={600}
                     src={paragraph}
-                    alt={paragraph}
+                    alt={imageAlts[paragraph] ?? ""}
                     className="py-10"
                     sizes="(max-width: 672px) calc(100vw - 80px), 592px"
                     priority={i === firstImage}

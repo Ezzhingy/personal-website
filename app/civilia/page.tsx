@@ -1,14 +1,20 @@
 import { fetchCiviliaData } from "@/functions/fetchPageData";
 import Civilia from "@/app/civilia/civilia";
-import { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { getPost } from "@/constants/seo";
+import { postJsonLd, postMetadata } from "@/functions/seo";
 
-export const metadata: Metadata = {
-  title: "Civilia",
-  description: "First co-op jitters.",
-};
+const post = getPost("civilia");
+
+export const metadata = postMetadata(post);
 
 export default function Page() {
   const exp = fetchCiviliaData();
 
-  return <Civilia data={exp} />;
+  return (
+    <>
+      <JsonLd data={postJsonLd(post)} />
+      <Civilia data={exp} />
+    </>
+  );
 }

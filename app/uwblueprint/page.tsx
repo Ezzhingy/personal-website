@@ -1,14 +1,20 @@
 import { fetchUwblueprintData } from "@/functions/fetchPageData";
 import UwBlueprint from "@/app/uwblueprint/uwblueprint";
-import { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { getPost } from "@/constants/seo";
+import { postJsonLd, postMetadata } from "@/functions/seo";
 
-export const metadata: Metadata = {
-  title: "UW Blueprint",
-  description: "Helping out the Children's Aid Society.",
-};
+const post = getPost("uwblueprint");
+
+export const metadata = postMetadata(post);
 
 export default function Page() {
   const exp = fetchUwblueprintData();
 
-  return <UwBlueprint data={exp} />;
+  return (
+    <>
+      <JsonLd data={postJsonLd(post)} />
+      <UwBlueprint data={exp} />
+    </>
+  );
 }
