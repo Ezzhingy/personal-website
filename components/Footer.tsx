@@ -156,7 +156,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="mx-10">
-        <p>Copyright © Ezzhingy 2025</p>
+        <p>© 2022–{new Date().getFullYear()} Eugene Zhang</p>
       </div>
     </div>
   );
