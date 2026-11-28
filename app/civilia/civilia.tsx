@@ -6,8 +6,6 @@ import { useState, useEffect } from "react";
 import { monoSans } from "@/functions/fonts";
 
 export default function Civilia({ data }: { data: string[] }) {
-  const [mounted, setMounted] = useState(false);
-
   const [civiliaViews, setCiviliaViews] = useState(0);
 
   useEffect(() => {
@@ -25,8 +23,7 @@ export default function Civilia({ data }: { data: string[] }) {
     updateCiviliaViews();
   }, []);
 
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
+  const firstImage = data.findIndex((paragraph) => paragraph[0] === "/");
 
   return (
     <div
@@ -56,6 +53,8 @@ export default function Civilia({ data }: { data: string[] }) {
                     src={paragraph}
                     alt={paragraph}
                     className="py-10"
+                    sizes="(max-width: 672px) calc(100vw - 80px), 592px"
+                    priority={i === firstImage}
                   />
                 );
               }

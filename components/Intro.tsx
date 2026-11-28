@@ -1,20 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import Image from "next/image";
-import { useTheme } from "next-themes";
 import Link from "next/link";
 
 import headshoteugene from "../public/headshoteugene.jpeg";
 
 export default function Intro() {
-  const { systemTheme, theme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
-  const currentTheme = theme === "system" ? systemTheme : theme;
-
   return (
     <div
       id="home"
@@ -37,15 +28,18 @@ export default function Intro() {
               rel="noreferrer"
             >
               <Image
-                src={
-                  currentTheme === "dark"
-                    ? "/lightlinkedin.svg"
-                    : "/darklinkedin.svg"
-                }
+                src="/darklinkedin.svg"
                 width={40}
                 height={40}
                 alt="LinkedIn link"
-                className="cursor-pointer transition-transform hover:scale-110"
+                className="cursor-pointer transition-transform hover:scale-110 dark:hidden"
+              />
+              <Image
+                src="/lightlinkedin.svg"
+                width={40}
+                height={40}
+                alt="LinkedIn link"
+                className="cursor-pointer transition-transform hover:scale-110 hidden dark:block"
               />
             </Link>
             <Link
@@ -54,15 +48,18 @@ export default function Intro() {
               rel="noreferrer"
             >
               <Image
-                src={
-                  currentTheme === "dark"
-                    ? "/lightgithub.svg"
-                    : "/darkgithub.svg"
-                }
+                src="/darkgithub.svg"
                 width={40}
                 height={40}
                 alt="GitHub link"
-                className="cursor-pointer transition-transform hover:scale-110"
+                className="cursor-pointer transition-transform hover:scale-110 dark:hidden"
+              />
+              <Image
+                src="/lightgithub.svg"
+                width={40}
+                height={40}
+                alt="GitHub link"
+                className="cursor-pointer transition-transform hover:scale-110 hidden dark:block"
               />
             </Link>
             <Link
@@ -71,13 +68,18 @@ export default function Intro() {
               rel="noreferrer"
             >
               <Image
-                src={
-                  currentTheme === "dark" ? "/lightemail.svg" : "/darkemail.svg"
-                }
+                src="/darkemail.svg"
                 width={40}
                 height={40}
                 alt="Email link"
-                className="cursor-pointer transition-transform hover:scale-110"
+                className="cursor-pointer transition-transform hover:scale-110 dark:hidden"
+              />
+              <Image
+                src="/lightemail.svg"
+                width={40}
+                height={40}
+                alt="Email link"
+                className="cursor-pointer transition-transform hover:scale-110 hidden dark:block"
               />
             </Link>
           </div>
@@ -85,10 +87,11 @@ export default function Intro() {
         <Image
           src={headshoteugene}
           quality={40}
+          sizes="200px"
           alt="Picture of the author"
           className="w-[200px] h-auto rounded-2xl"
           fetchPriority="high"
-          priority={true}
+          priority
         />
       </div>
     </div>
